@@ -1,0 +1,181 @@
+/* Two-column layout */
+.wrap {
+  display: flex;
+  align-items: stretch;
+}
+
+/* Left sidebar — cream background */
+.sidebar {
+  width: 31%;
+  background: #EFEAE2;
+  padding: 34px 26px;
+}
+
+/* Right main content area */
+.main {
+  width: 69%;
+  padding: 40px 40px 30px 36px;
+}
+
+/* Circular photo */
+.photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 22px;
+}
+
+/* Contact row (icon + text) */
+.crow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 9px 0;
+  font-size: 9.5pt;
+  color: #2b2b2b;
+}
+
+.crow svg {
+  flex: 0 0 auto;
+}
+
+.crow a {
+  color: #2b2b2b;
+  text-decoration: none;
+}
+
+/* Sidebar section heading */
+.sbh {
+  font-size: 13pt;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 22px 0 10px;
+}
+
+/* Skill pill */
+.skill {
+  font-size: 10pt;
+  margin: 7px 0;
+  color: #2b2b2b;
+}
+
+/* Language entry */
+.lang {
+  font-size: 10pt;
+  margin: 7px 0;
+}
+
+.lang b {
+  font-weight: 600;
+}
+
+/* Name — large, bold, black */
+.name {
+  font-size: 25pt;
+  font-weight: 800;
+  color: #000;
+  letter-spacing: 0.3px;
+}
+
+/* Headline — tan accent */
+.headline {
+  color: #BFAC8C;
+  font-size: 13pt;
+  font-weight: 600;
+  margin: 4px 0 14px;
+}
+
+/* Summary paragraph — justified */
+.summary {
+  text-align: justify;
+  margin-bottom: 6px;
+}
+
+/* Section heading with tan dot before */
+.section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14pt;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 20px 0 6px;
+}
+
+.section::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #BFAC8C;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Entry (experience/education item) */
+.entry {
+  margin: 12px 0;
+}
+
+/* Entry header: title left, date right */
+.ehead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.etitle {
+  font-weight: 600;
+  font-size: 11.5pt;
+  color: #1a1a1a;
+}
+
+.edate {
+  color: #6c6c6c;
+  font-size: 9pt;
+  text-align: right;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+/* Organization / location — tan */
+.esub {
+  color: #BFAC8C;
+  font-size: 10pt;
+  margin: 2px 0 6px;
+}
+
+/* Intro paragraph — justified */
+.eintro {
+  text-align: justify;
+  margin-bottom: 5px;
+}
+
+/* Bullet list — justified items, tan markers */
+.bullets {
+  margin: 4px 0;
+  padding-left: 16px;
+}
+
+.bullets li {
+  text-align: justify;
+  margin: 4px 0;
+}
+
+.bullets li::marker {
+  color: #BFAC8C;
+}
+
+/* Tech stack line — justified */
+.stack {
+  text-align: justify;
+  margin-top: 6px;
+  font-size: 9.5pt;
+}
+
+.stack b {
+  color: #1a1a1a;
+}
