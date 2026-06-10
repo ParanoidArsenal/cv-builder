@@ -5,7 +5,7 @@
     ".": {
       "require": "./dist/cjs/index.js",
       "import": "./dist/index.js",
-      "default": "./dist/cjs/index.js"
+      "default": "./dist/index.js"
     }
   },
   "scripts": { "build": "tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}')\"", "test": "vitest run" },
