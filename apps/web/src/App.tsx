@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { PrintPage } from './pages/PrintPage';
-function ListPage() { return <div>CV list (stub)</div>; }
+import { ListPage } from './pages/ListPage';
 function EditPage() { return <div>Editor (stub)</div>; }
 export function App() {
   return (
