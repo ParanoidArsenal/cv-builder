@@ -1,6 +1,7 @@
 node_modules/
 dist/
 apps/server/data/*.db
+apps/server/prisma/data/
 apps/server/uploads/
 *.log
 .DS_Store
