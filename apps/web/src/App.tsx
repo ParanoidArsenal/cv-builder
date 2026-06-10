@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { PrintPage } from './pages/PrintPage';
 import { ListPage } from './pages/ListPage';
-function EditPage() { return <div>Editor (stub)</div>; }
+import { EditPage } from './pages/EditPage';
 export function App() {
   return (
     <BrowserRouter>
