@@ -12,7 +12,7 @@ import '../editor/editor.css';
 
 export function EditPage() {
   const { id } = useParams();
-  const { data: cv } = useQuery({ queryKey: ['cv', id], queryFn: () => api.get(id!) });
+  const { data: cv, isError } = useQuery({ queryKey: ['cv', id], queryFn: () => api.get(id!) });
   const [title, setTitle] = useState('');
   const [language, setLanguage] = useState<Language>('en');
   const [data, setData] = useState<CvData | null>(null);
@@ -36,6 +36,7 @@ export function EditPage() {
     return () => clearTimeout(t);
   }, [title, language, data, id]);
 
+  if (isError) return <div className="loading">Failed to load this CV. <a href="/">Back to all CVs</a></div>;
   if (!cv || !data) return <div className="loading">Loading…</div>;
   const patch = (p: Partial<CvData>) => setData(d => ({ ...d!, ...p }));
   const pf = (k: keyof CvData['profile'], v: string) => setData(d => ({ ...d!, profile: { ...d!.profile, [k]: v } }));
