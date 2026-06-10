@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import type { CvData, Language } from '@cv/types';
 import { api } from '../api';
+import { PhotoField } from '../editor/PhotoField';
 import { CvTemplate } from '../template/CvTemplate';
 import { StringList } from '../editor/StringList';
 import { Entries } from '../editor/Entries';
@@ -16,12 +17,13 @@ export function EditPage() {
   const [language, setLanguage] = useState<Language>('en');
   const [data, setData] = useState<CvData | null>(null);
   const [saved, setSaved] = useState(true);
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const loadedFor = useRef<string>();
   const first = useRef(true);
 
   useEffect(() => {
     if (cv && loadedFor.current !== cv.id) {
-      setTitle(cv.title); setLanguage(cv.language); setData(cv.data);
+      setTitle(cv.title); setLanguage(cv.language); setData(cv.data); setPhotoUrl(cv.photoPath);
       loadedFor.current = cv.id; first.current = true;
     }
   }, [cv]);
@@ -57,7 +59,7 @@ export function EditPage() {
             {profileKeys.map(k => (
               <input key={k} placeholder={k} value={data.profile[k]} onChange={e => pf(k, e.target.value)} />
             ))}
-            <div className="photo-placeholder">{/* PhotoField added in Task 14 */}</div>
+            <PhotoField cvId={id!} photoUrl={photoUrl} onUploaded={setPhotoUrl} />
           </div>
           <StringList label="Summary" items={data.summary} onChange={s => patch({ summary: s })} multiline />
           <StringList label="Skills" items={data.skills} onChange={s => patch({ skills: s })} />
@@ -65,7 +67,7 @@ export function EditPage() {
           <Entries label="Experience" items={data.experience} onChange={x => patch({ experience: x })} />
           <Entries label="Education" items={data.education} onChange={x => patch({ education: x })} />
         </div>
-        <div className="preview"><div className="preview-scale"><CvTemplate data={data} language={language} photoUrl={cv.photoPath} /></div></div>
+        <div className="preview"><div className="preview-scale"><CvTemplate data={data} language={language} photoUrl={photoUrl} /></div></div>
       </div>
     </div>
   );
