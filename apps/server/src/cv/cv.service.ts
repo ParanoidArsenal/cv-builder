@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { CvData } from '@cv/types';
+import { CvData, Language } from '@cv/types';
 import { CreateCvDto, UpdateCvDto } from './cv.dto';
 
 function serialize(row: any) { return { ...row, data: JSON.parse(row.data) as CvData }; }
@@ -30,4 +30,8 @@ export class CvService {
     return serialize(row);
   }
   async remove(id: string) { await this.findOneOrThrow(id); await this.prisma.cv.delete({ where:{ id } }); }
+  async duplicate(id: string, language?: Language) {
+    const src = await this.findOneOrThrow(id);
+    return this.create({ title: `${src.title} (copy)`, language: language ?? (src.language as Language), data: src.data, photoPath: src.photoPath });
+  }
 }

@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { CvService } from './cv.service';
 import { CreateCvSchema, UpdateCvSchema } from './cv.dto';
 @Controller('cvs')
@@ -9,4 +9,5 @@ export class CvController {
   @Get(':id') get(@Param('id') id: string) { return this.svc.findOneOrThrow(id); }
   @Patch(':id') update(@Param('id') id: string, @Body() body: unknown) { return this.svc.update(id, UpdateCvSchema.parse(body)); }
   @Delete(':id') remove(@Param('id') id: string) { return this.svc.remove(id); }
+  @Post(':id/duplicate') duplicate(@Param('id') id: string, @Query('language') language?: 'en'|'ru') { return this.svc.duplicate(id, language); }
 }

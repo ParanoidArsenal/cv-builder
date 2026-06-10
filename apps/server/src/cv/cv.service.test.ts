@@ -34,4 +34,12 @@ describe('CvService', () => {
   it('throws NotFound for missing id', async () => {
     await expect(svc.findOneOrThrow('nope')).rejects.toThrow();
   });
+
+  it('duplicates a CV and can switch language', async () => {
+    const c = await svc.create({ title:'CV', language:'en', data: blankCvData() });
+    const dup = await svc.duplicate(c.id, 'ru');
+    expect(dup.id).not.toBe(c.id);
+    expect(dup.language).toBe('ru');
+    expect(dup.title).toContain('copy');
+  });
 });
