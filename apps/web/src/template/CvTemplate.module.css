@@ -118,15 +118,19 @@
 /* Entry (experience/education item) */
 .entry {
   margin: 12px 0;
-  break-inside: avoid;
 }
 
-/* Entry header: title left, date right */
+/* Entry header: title left, date right.
+   Keep the header (and the org line after it) together with the start of the
+   entry so a heading never orphans at the bottom of a page — but allow long
+   bullet lists to flow across pages so pages fill naturally. */
 .ehead {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 16px;
+  break-inside: avoid;
+  break-after: avoid;
 }
 
 .etitle {
@@ -148,6 +152,8 @@
   color: #BFAC8C;
   font-size: 10pt;
   margin: 2px 0 6px;
+  break-before: avoid;
+  break-after: avoid;
 }
 
 /* Intro paragraph — justified */
