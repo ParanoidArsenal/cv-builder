@@ -67,8 +67,8 @@ export function fromRendercvYaml(text: string): CvData {
       title: raw.position ?? raw.degree ?? raw.title ?? raw.name ?? '',
       organization: raw.company ?? raw.institution ?? raw.name ?? '',
       location: raw.location ?? '',
-      startDate: raw.start_date ?? '',
-      endDate: raw.end_date ?? '',
+      startDate: raw.start_date != null ? String(raw.start_date) : '',
+      endDate: raw.end_date != null ? String(raw.end_date) : '',
       intro: raw.summary ?? '',
       bullets: raw.highlights ?? [],
     });

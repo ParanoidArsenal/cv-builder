@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { toExportJson, fromNativeJson, importAny, fromJsonResume } from './io';
+import { toExportJson, fromNativeJson, importAny, fromJsonResume, fromRendercvYaml } from './io';
 import { CvDataSchema } from './cv';
 
 const sample = CvDataSchema.parse({
@@ -53,5 +53,44 @@ describe('fromJsonResume', () => {
     expect(awards).toBeDefined();
     expect(awards!.shape).toBe('entries');
     expect(awards!.entries[0]).toMatchObject({ title: 'Medal of Tech', organization: 'USA' });
+  });
+});
+
+describe('fromRendercvYaml', () => {
+  const yaml = `
+cv:
+  name: Alan Turing
+  email: alan@bletchley.uk
+  social_networks:
+    - network: GitHub
+      username: aturing
+  sections:
+    summary:
+      - Founder of computer science.
+    experience:
+      - company: GC&CS
+        position: Cryptanalyst
+        start_date: 1938
+        end_date: 1945
+        highlights:
+          - Broke Enigma
+    skills:
+      - Logic
+      - Cryptanalysis
+    patents:
+      - name: Bombe
+        summary: Electromechanical device
+`;
+
+  it('maps known sections to built-ins and unknown to custom', () => {
+    const cv = fromRendercvYaml(yaml);
+    expect(cv.profile.name).toBe('Alan Turing');
+    expect(cv.profile.github).toBe('aturing');
+    expect(cv.summary).toEqual(['Founder of computer science.']);
+    expect(cv.experience[0]).toMatchObject({ title: 'Cryptanalyst', organization: 'GC&CS', bullets: ['Broke Enigma'] });
+    expect(cv.skills).toEqual(['Logic', 'Cryptanalysis']);
+    const patents = cv.customSections.find((section) => section.title === 'patents');
+    expect(patents).toBeDefined();
+    expect(patents!.entries[0]).toMatchObject({ title: 'Bombe' });
   });
 });
