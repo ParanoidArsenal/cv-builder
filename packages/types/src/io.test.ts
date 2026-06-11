@@ -94,3 +94,22 @@ cv:
     expect(patents!.entries[0]).toMatchObject({ title: 'Bombe' });
   });
 });
+
+describe('importAny dispatch', () => {
+  it('routes .yaml files to the rendercv adapter', () => {
+    const cv = importAny('cv.yaml', 'cv:\n  name: Alan Turing\n  sections: {}\n');
+    expect(cv.profile.name).toBe('Alan Turing');
+  });
+  it('routes .yml files to the rendercv adapter', () => {
+    const cv = importAny('cv.yml', 'cv:\n  name: Ada Lovelace\n  sections: {}\n');
+    expect(cv.profile.name).toBe('Ada Lovelace');
+  });
+  it('routes JSON containing a `basics` key to the JSON Resume adapter', () => {
+    const cv = importAny('resume.json', JSON.stringify({ basics: { name: 'Grace Hopper' } }));
+    expect(cv.profile.name).toBe('Grace Hopper');
+  });
+  it('routes plain CvData JSON to the native adapter', () => {
+    const cv = importAny('backup.json', toExportJson(sample));
+    expect(cv).toEqual(sample);
+  });
+});

@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import type { CvData } from './cv';
-import { customKey } from './sections-meta';
+import type { CvData, CustomSection } from './cv';
+import { customKey, parseCustomId } from './sections-meta';
 
 export const MOVABLE_SECTIONS = ['photo','contact','summary','experience','education','skills','languages'] as const;
 export type MovableSection = typeof MOVABLE_SECTIONS[number];
@@ -38,4 +38,28 @@ export function resolveLayout(data: CvData): Layout {
     if (!seen.has(k)) { base.main.push(k); seen.add(k); }
   }
   return base;
+}
+
+/** Append a custom section to the data: add it to `customSections` and its key to the main column. */
+export function addCustomSection(data: CvData, section: CustomSection): Pick<CvData, 'customSections' | 'layout'> {
+  const layout = resolveLayout(data);
+  return {
+    customSections: [...(data.customSections ?? []), section],
+    layout: { ...layout, main: [...layout.main, customKey(section.id)] },
+  };
+}
+
+/** Remove a custom section by its `custom:<id>` key: drop it from `customSections` and prune the key from every column. */
+export function removeCustomSection(data: CvData, key: string): Pick<CvData, 'customSections' | 'layout'> {
+  const cid = parseCustomId(key);
+  const layout = resolveLayout(data);
+  if (!cid) return { customSections: data.customSections ?? [], layout };
+  return {
+    customSections: (data.customSections ?? []).filter((section) => section.id !== cid),
+    layout: {
+      main: layout.main.filter((k) => k !== key),
+      side: layout.side.filter((k) => k !== key),
+      hidden: layout.hidden.filter((k) => k !== key),
+    },
+  };
 }

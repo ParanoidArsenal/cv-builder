@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Tabs, TextInput, Select, Button, Modal } from '@mantine/core';
-import { resolveLayout, createCustomSection, customKey, parseCustomId, type CvData, type Language, type Layout } from '@cv/types';
+import { createCustomSection, customKey, parseCustomId, addCustomSection, removeCustomSection, type CvData, type Language, type Layout } from '@cv/types';
 import { api } from '../api';
 import { CvRenderer } from '../template/CvRenderer';
 import { SectionsManager } from '../editor/SectionsManager';
@@ -49,32 +49,13 @@ export function EditPage() {
   const addSection = (preset?: string) => {
     const sectionId = crypto.randomUUID();
     const section = createCustomSection({ preset, id: sectionId });
-    setData((d) => {
-      const layout = resolveLayout(d!);
-      return {
-        ...d!,
-        customSections: [...(d!.customSections ?? []), section],
-        layout: { ...layout, main: [...layout.main, customKey(sectionId)] },
-      };
-    });
+    setData((d) => ({ ...d!, ...addCustomSection(d!, section) }));
     setDrawerKey(customKey(sectionId));
   };
 
   const deleteSection = (key: string) => {
-    const cid = parseCustomId(key);
-    if (!cid) return;
-    setData((d) => {
-      const layout = resolveLayout(d!);
-      return {
-        ...d!,
-        customSections: (d!.customSections ?? []).filter((s) => s.id !== cid),
-        layout: {
-          main: layout.main.filter((k) => k !== key),
-          side: layout.side.filter((k) => k !== key),
-          hidden: layout.hidden.filter((k) => k !== key),
-        },
-      };
-    });
+    if (!parseCustomId(key)) return;
+    setData((d) => ({ ...d!, ...removeCustomSection(d!, key) }));
     setDrawerKey((current) => (current === key ? null : current));
   };
 
