@@ -65,7 +65,7 @@ export function fromRendercvYaml(text: string): CvData {
     if (typeof raw === 'string') return EntrySchema.parse({ title: raw, organization: '' });
     return EntrySchema.parse({
       title: raw.position ?? raw.degree ?? raw.title ?? raw.name ?? '',
-      organization: raw.company ?? raw.institution ?? raw.name ?? '',
+      organization: raw.company ?? raw.institution ?? '',
       location: raw.location ?? '',
       startDate: raw.start_date != null ? String(raw.start_date) : '',
       endDate: raw.end_date != null ? String(raw.end_date) : '',
@@ -80,6 +80,14 @@ export function fromRendercvYaml(text: string): CvData {
   let experience: any[] = [];
   let education: any[] = [];
   const customSections: any[] = [];
+  const usedIds = new Set<string>();
+  const uniqueId = (base: string): string => {
+    let id = base;
+    let n = 1;
+    while (usedIds.has(id)) id = `${base}-${++n}`;
+    usedIds.add(id);
+    return id;
+  };
 
   for (const [name, raw] of Object.entries(sections)) {
     const entries = Array.isArray(raw) ? raw : [];
@@ -95,7 +103,7 @@ export function fromRendercvYaml(text: string): CvData {
     } else if (lower.includes('language')) {
       languages = entries.map((e: any) => (typeof e === 'string' ? { name: e, level: '' } : { name: e.name ?? e.label ?? '', level: e.level ?? e.details ?? e.fluency ?? '' }));
     } else {
-      customSections.push({ id: slug(name), title: name, shape: 'entries', entries: entries.map(mapEntry), list: [], text: [] });
+      customSections.push({ id: uniqueId(slug(name)), title: name, shape: 'entries', entries: entries.map(mapEntry), list: [], text: [] });
     }
   }
 

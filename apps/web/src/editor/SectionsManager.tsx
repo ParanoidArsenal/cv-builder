@@ -1,5 +1,5 @@
 import { Box, Text, Card, Group, ActionIcon, Avatar, Button, Collapse, Tooltip, Menu } from '@mantine/core';
-import { IconGripVertical, IconCamera, IconEye, IconChevronDown, IconChevronRight, IconPlus } from '@tabler/icons-react';
+import { IconGripVertical, IconCamera, IconEye, IconChevronDown, IconChevronRight, IconPlus, IconTrash } from '@tabler/icons-react';
 import { useState } from 'react';
 import { DndContext, closestCorners, PointerSensor, KeyboardSensor, useSensor, useSensors, useDroppable, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy, sortableKeyboardCoordinates, useSortable } from '@dnd-kit/sortable';
@@ -88,7 +88,7 @@ export function SectionsManager({ data, language, photoUrl, onLayoutChange, onEd
     else onLayoutChange(moveBetween(layout, activeId, destRegion, destIndex));
   }
 
-  const restore = (key: string) => onLayoutChange(show(layout, key, DEFAULT_LAYOUT.main.includes(key) ? 'main' : 'side'));
+  const restore = (key: string) => onLayoutChange(show(layout, key, isCustomKey(key) || DEFAULT_LAYOUT.main.includes(key) ? 'main' : 'side'));
 
   return (
     <Box p="md">
@@ -121,7 +121,12 @@ export function SectionsManager({ data, language, photoUrl, onLayoutChange, onEd
               <Card key={key} withBorder padding="xs" radius="md" mb="xs">
                 <Group justify="space-between" wrap="nowrap">
                   <Text size="sm" c="dimmed">{labelFor(data, language, key)}</Text>
-                  <Tooltip label="Show"><ActionIcon variant="light" onClick={() => restore(key)} aria-label="Show section"><IconEye size={16} /></ActionIcon></Tooltip>
+                  <Group gap={4} wrap="nowrap">
+                    <Tooltip label="Show"><ActionIcon variant="light" onClick={() => restore(key)} aria-label="Show section"><IconEye size={16} /></ActionIcon></Tooltip>
+                    {isCustomKey(key) && (
+                      <Tooltip label="Delete"><ActionIcon variant="light" color="red" onClick={() => onDeleteSection(key)} aria-label="Delete section"><IconTrash size={16} /></ActionIcon></Tooltip>
+                    )}
+                  </Group>
                 </Group>
               </Card>
             ))}

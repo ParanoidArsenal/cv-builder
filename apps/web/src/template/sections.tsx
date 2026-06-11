@@ -67,7 +67,7 @@ export function renderSection(key: string, ctx: Ctx): React.ReactNode {
   };
 
   if (isCustomKey(key)) {
-    const section = data.customSections.find((s) => customKey(s.id) === key);
+    const section = (data.customSections ?? []).find((s) => customKey(s.id) === key);
     if (!section) return null;
     const style = ovStyle(key);
     if (section.shape === 'entries') {

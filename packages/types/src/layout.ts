@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { CvData } from './cv';
+import { customKey } from './sections-meta';
 
 export const MOVABLE_SECTIONS = ['photo','contact','summary','experience','education','skills','languages'] as const;
 export type MovableSection = typeof MOVABLE_SECTIONS[number];
@@ -20,7 +21,7 @@ export function resolveLayout(data: CvData): Layout {
     side: [...(stored.side ?? DEFAULT_LAYOUT.side)],
     hidden: [...(stored.hidden ?? [])],
   };
-  const customKeys = ((data as any).customSections ?? []).map((s: { id: string }) => `custom:${s.id}`);
+  const customKeys = ((data as any).customSections ?? []).map((s: { id: string }) => customKey(s.id));
   const valid = new Set<string>([...(MOVABLE_SECTIONS as readonly string[]), ...customKeys]);
   const seen = new Set<string>();
   const keep = (arr: string[]) => arr.filter(k => valid.has(k) && !seen.has(k) && (seen.add(k), true));
