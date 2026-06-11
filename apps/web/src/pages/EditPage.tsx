@@ -8,6 +8,7 @@ import { CvRenderer } from '../template/CvRenderer';
 import { SectionsManager } from '../editor/SectionsManager';
 import { SectionDrawer } from '../editor/SectionDrawer';
 import { DesignPanel } from '../editor/DesignPanel';
+import { TemplatePanel } from '../editor/TemplatePanel';
 import { PhotoField } from '../editor/PhotoField';
 import '../editor/editor.css';
 
@@ -58,6 +59,7 @@ export function EditPage() {
           <Tabs defaultValue="sections" keepMounted={false}>
             <Tabs.List>
               <Tabs.Tab value="sections">Sections</Tabs.Tab>
+              <Tabs.Tab value="template">Template</Tabs.Tab>
               <Tabs.Tab value="design">Design</Tabs.Tab>
             </Tabs.List>
             <Tabs.Panel value="sections">
@@ -69,6 +71,9 @@ export function EditPage() {
                 onEditSection={(k) => setDrawerKey(k)}
                 onChangePhoto={() => setPhotoOpen(true)}
               />
+            </Tabs.Panel>
+            <Tabs.Panel value="template">
+              <TemplatePanel data={data} language={language} photoUrl={photoUrl} onChange={patch} />
             </Tabs.Panel>
             <Tabs.Panel value="design">
               <DesignPanel data={data} onChange={patch} />
