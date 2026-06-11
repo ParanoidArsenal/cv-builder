@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { DesignSchema } from './design';
+import { LayoutSchema } from './layout';
 
 export const EntrySchema = z.object({
   title: z.string(),
@@ -30,6 +31,7 @@ export const CvDataSchema = z.object({
   education: z.array(EntrySchema).default([]),
   font: z.string().optional(),
   design: DesignSchema.optional(),
+  layout: LayoutSchema.optional(),
 });
 export type CvData = z.infer<typeof CvDataSchema>;
 

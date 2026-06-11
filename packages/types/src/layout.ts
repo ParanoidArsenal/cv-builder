@@ -1,0 +1,36 @@
+import { z } from 'zod';
+import type { CvData } from './cv';
+
+export const MOVABLE_SECTIONS = ['photo','contact','summary','experience','education','skills','languages'] as const;
+export type MovableSection = typeof MOVABLE_SECTIONS[number];
+
+export const LayoutSchema = z.object({
+  main: z.array(z.string()).default(['summary','experience','education']),
+  side: z.array(z.string()).default(['photo','contact','skills','languages']),
+  hidden: z.array(z.string()).default([]),
+});
+export type Layout = z.infer<typeof LayoutSchema>;
+
+export const DEFAULT_LAYOUT: Layout = LayoutSchema.parse({});
+
+export function resolveLayout(data: CvData): Layout {
+  const stored: any = (data as any).layout ?? {};
+  const base: Layout = {
+    main: [...(stored.main ?? DEFAULT_LAYOUT.main)],
+    side: [...(stored.side ?? DEFAULT_LAYOUT.side)],
+    hidden: [...(stored.hidden ?? [])],
+  };
+  const valid = new Set<string>(MOVABLE_SECTIONS as readonly string[]);
+  const seen = new Set<string>();
+  const keep = (arr: string[]) => arr.filter(k => valid.has(k) && !seen.has(k) && (seen.add(k), true));
+  base.main = keep(base.main);
+  base.side = keep(base.side);
+  base.hidden = keep(base.hidden);
+  for (const k of MOVABLE_SECTIONS) {
+    if (!seen.has(k)) {
+      (DEFAULT_LAYOUT.main.includes(k) ? base.main : base.side).push(k);
+      seen.add(k);
+    }
+  }
+  return base;
+}
