@@ -21,7 +21,9 @@ export class PrinterService implements OnModuleDestroy {
     try {
       await page.goto(`${base}/print/${id}`, { waitUntil: 'networkidle0', timeout: 30000 });
       await page.evaluateHandle('document.fonts.ready');
-      return Buffer.from(await page.pdf({ format: 'A4', printBackground: true, margin: { top: '10mm', right: '10mm', bottom: '10mm', left: '10mm' } }));
+      // Page size + margins come from the @page rule in print.css (preferCSSPageSize),
+      // so margins are honored consistently and not overridden to 0.
+      return Buffer.from(await page.pdf({ printBackground: true, preferCSSPageSize: true }));
     } finally {
       await page.close();
     }

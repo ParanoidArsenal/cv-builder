@@ -51,11 +51,22 @@ export function EditPage() {
           <option value="en">EN</option><option value="ru">RU</option>
         </select>
         <select value={data.font || 'Noto Serif'} onChange={e => patch({ font: e.target.value })}>
-          <option>Noto Serif</option>
-          <option>Noto Sans</option>
-          <option>DejaVu Serif</option>
-          <option>Liberation Sans</option>
-          <option>Liberation Serif</option>
+          <optgroup label="Sans-serif">
+            <option>Inter</option>
+            <option>Roboto</option>
+            <option>Noto Sans</option>
+            <option>Liberation Sans</option>
+            <option>DejaVu Sans</option>
+          </optgroup>
+          <optgroup label="Serif">
+            <option>Noto Serif</option>
+            <option>Liberation Serif</option>
+            <option>DejaVu Serif</option>
+          </optgroup>
+          <optgroup label="Monospace">
+            <option>DejaVu Sans Mono</option>
+            <option>Liberation Mono</option>
+          </optgroup>
         </select>
         <span className="save">{saved ? 'Saved ✓' : 'Saving…'}</span>
         <button className="pdf" onClick={() => window.open(api.pdfUrl(id!), '_blank')}>Export PDF</button>
