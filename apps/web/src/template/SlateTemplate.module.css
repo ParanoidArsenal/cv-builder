@@ -1,0 +1,29 @@
+/* Two-column layout — chrome only.
+   Section-content rules live in sections.module.css. */
+.wrap {
+  display: flex;
+  align-items: stretch;
+  font-family: var(--body-font);
+  font-size: var(--fs);
+  line-height: var(--lh);
+}
+
+/* Left sidebar — dark navy background */
+.sidebar {
+  width: 31%;
+  background: #1f3a5f;
+  padding: 34px 26px;
+  color: var(--sidebar-fg, #eef1f5);
+}
+
+/* Right main content area */
+.main {
+  width: 69%;
+  padding: 40px 40px 30px 36px;
+}
+
+.pageBg { display: none; }
+@media print {
+  .pageBg { display: block; position: fixed; top: 0; left: 0; bottom: 0; width: 31%; background: #1f3a5f; z-index: -1; }
+  .sidebar { background: transparent; }
+}

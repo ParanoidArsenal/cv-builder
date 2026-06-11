@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Tabs, TextInput, Select, Button, Modal } from '@mantine/core';
 import type { CvData, Language, Layout } from '@cv/types';
 import { api } from '../api';
-import { CvTemplate } from '../template/CvTemplate';
+import { CvRenderer } from '../template/CvRenderer';
 import { SectionsManager } from '../editor/SectionsManager';
 import { SectionDrawer } from '../editor/SectionDrawer';
 import { DesignPanel } from '../editor/DesignPanel';
@@ -75,7 +75,7 @@ export function EditPage() {
             </Tabs.Panel>
           </Tabs>
         </div>
-        <div className="preview"><div className="preview-scale"><CvTemplate data={data} language={language} photoUrl={photoUrl} /></div></div>
+        <div className="preview"><div className="preview-scale"><CvRenderer data={data} language={language} photoUrl={photoUrl} /></div></div>
       </div>
 
       <SectionDrawer sectionKey={drawerKey} data={data} onChange={patch} onClose={() => setDrawerKey(null)} />

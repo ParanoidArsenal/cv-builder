@@ -1,0 +1,8 @@
+.page {
+  font-family: var(--body-font);
+  font-size: var(--fs);
+  line-height: var(--lh);
+  background: #fff;
+  padding: 40px 48px;
+  color: #2b2b2b;
+}
