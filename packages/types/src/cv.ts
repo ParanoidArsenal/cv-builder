@@ -32,6 +32,7 @@ export const CvDataSchema = z.object({
   font: z.string().optional(),
   design: DesignSchema.optional(),
   layout: LayoutSchema.optional(),
+  template: z.string().optional(),
 });
 export type CvData = z.infer<typeof CvDataSchema>;
 

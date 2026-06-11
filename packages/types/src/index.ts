@@ -1,1 +1,1 @@
-export * from './cv'; export * from './labels'; export * from './design'; export * from './layout';
+export * from './cv'; export * from './labels'; export * from './design'; export * from './layout'; export * from './template';
