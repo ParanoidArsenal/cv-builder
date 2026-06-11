@@ -2,7 +2,11 @@ import { SimpleGrid, Card, Text, Box } from '@mantine/core';
 import { TEMPLATES, resolveTemplate, type CvData, type Language } from '@cv/types';
 import { CvRenderer } from '../template/CvRenderer';
 
-const NAMES: Record<string, string> = { classic: 'Classic', slate: 'Slate', modern: 'Modern' };
+const NAMES: Record<string, string> = {
+  classic: 'Classic', slate: 'Slate', modern: 'Modern',
+  onyx: 'Onyx', sage: 'Sage', compact: 'Compact',
+  banner: 'Banner', twocol: 'Two columns', times: 'Times',
+};
 
 export function TemplatePanel({ data, language, photoUrl, onChange }: {
   data: CvData; language: Language; photoUrl: string | null; onChange: (p: Partial<CvData>) => void;
