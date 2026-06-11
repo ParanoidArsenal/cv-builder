@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './sections.module.css';
-import { labels, type CvData, type Language, resolveDesign, type SectionKey } from '@cv/types';
+import { labels, type CvData, type Language, resolveDesign, isCustomKey, customKey } from '@cv/types';
 import { Loc, Phone, Mail, Github, Telegram } from './icons';
 
 export function cssVars(design: ReturnType<typeof resolveDesign>, theme: Record<string, string>): React.CSSProperties {
@@ -58,13 +58,36 @@ export function renderSection(key: string, ctx: Ctx): React.ReactNode {
   const L = labels[language];
   const p = data.profile;
 
-  const ovStyle = (sectionKey: SectionKey): React.CSSProperties => {
+  const ovStyle = (sectionKey: string): React.CSSProperties => {
     const o = design.overrides[sectionKey];
     return {
       ...(o?.font ? { fontFamily: `"${o.font}", sans-serif` } : {}),
       ...(o?.fontSize ? { fontSize: `${o.fontSize}pt` } : {}),
     };
   };
+
+  if (isCustomKey(key)) {
+    const section = data.customSections.find((s) => customKey(s.id) === key);
+    if (!section) return null;
+    const style = ovStyle(key);
+    if (section.shape === 'entries') {
+      return <Section label={section.title} entries={section.entries} style={style} />;
+    }
+    if (section.shape === 'list') {
+      return (
+        <div style={style}>
+          <div className={styles.sbh}>{section.title}</div>
+          {section.list.map((item, i) => <div key={i} className={styles.skill}>{item}</div>)}
+        </div>
+      );
+    }
+    return (
+      <div style={style}>
+        <div className={styles.sbh}>{section.title}</div>
+        {section.text.map((paragraph, i) => <div key={i} className={styles.summary}>{paragraph}</div>)}
+      </div>
+    );
+  }
 
   switch (key) {
     case 'photo':
