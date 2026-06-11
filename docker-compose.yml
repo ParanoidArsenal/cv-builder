@@ -1,0 +1,25 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    expose:
+      - "3000"
+    volumes:
+      - cv-db:/data                              # SQLite database
+      - cv-uploads:/app/apps/server/uploads      # uploaded photos
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "8080:80"                                # open http://localhost:8080
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  cv-db:
+  cv-uploads:

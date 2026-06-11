@@ -38,6 +38,19 @@ Open **http://localhost:5173**. Pick a CV (or "New CV"), edit it, and click
 - **Design tab** — heading/body font, font size, line spacing, entry/section spacing,
   page margin, and per-section font/size overrides.
 
+## Run with Docker
+A `docker-compose.yml` runs the whole app (no local Node needed). The **server** image
+bundles Chromium for PDF export; the **web** image is the built static site served by
+nginx, proxying `/api` + `/uploads` to the server. SQLite DB and uploaded photos persist
+in named volumes.
+```bash
+docker compose up --build            # first build installs Chromium (~150 MB, one-time)
+# optional: load the sample CVs
+docker compose exec server sh -c "cd /app/apps/server && npm run db:seed"
+```
+Open **http://localhost:8080**. Stop with `docker compose down` (add `-v` to also wipe the
+DB/photo volumes).
+
 ## Build & test
 ```bash
 npm run build      # turbo run build  (types → server → web)
