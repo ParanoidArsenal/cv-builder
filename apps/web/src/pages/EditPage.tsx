@@ -10,6 +10,7 @@ import { SectionDrawer } from '../editor/SectionDrawer';
 import { DesignPanel } from '../editor/DesignPanel';
 import { TemplatePanel } from '../editor/TemplatePanel';
 import { PhotoField } from '../editor/PhotoField';
+import { ImportExport } from '../editor/ImportExport';
 import '../editor/editor.css';
 
 export function EditPage() {
@@ -84,6 +85,7 @@ export function EditPage() {
         <TextInput className="title-input" value={title} onChange={(e) => setTitle(e.currentTarget.value)} size="sm" />
         <Select size="sm" w={90} allowDeselect={false} data={[{ value: 'en', label: 'EN' }, { value: 'ru', label: 'RU' }]} value={language} onChange={(v) => v && setLanguage(v as Language)} />
         <span className="save">{saved ? 'Saved ✓' : 'Saving…'}</span>
+        <ImportExport data={data} title={title} />
         <Button size="sm" variant="white" color="dark" onClick={() => window.open(api.pdfUrl(id!), '_blank')}>Export PDF</Button>
       </div>
       <div className="cols">
