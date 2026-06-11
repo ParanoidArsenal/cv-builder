@@ -1,0 +1,10 @@
+@font-face { font-family:'Noto Sans'; font-weight:400; src:url('/fonts/NotoSans-Regular.ttf') format('truetype'); font-display:swap; }
+@font-face { font-family:'Noto Sans'; font-weight:700; src:url('/fonts/NotoSans-Bold.ttf') format('truetype'); font-display:swap; }
+@font-face { font-family:'Noto Serif'; font-weight:400; src:url('/fonts/NotoSerif-Regular.ttf') format('truetype'); font-display:swap; }
+@font-face { font-family:'Noto Serif'; font-weight:700; src:url('/fonts/NotoSerif-Bold.ttf') format('truetype'); font-display:swap; }
+@font-face { font-family:'DejaVu Serif'; font-weight:400; src:url('/fonts/DejaVuSerif-Regular.ttf') format('truetype'); font-display:swap; }
+@font-face { font-family:'DejaVu Serif'; font-weight:700; src:url('/fonts/DejaVuSerif-Bold.ttf') format('truetype'); font-display:swap; }
+@font-face { font-family:'Liberation Sans'; font-weight:400; src:url('/fonts/LiberationSans-Regular.ttf') format('truetype'); font-display:swap; }
+@font-face { font-family:'Liberation Sans'; font-weight:700; src:url('/fonts/LiberationSans-Bold.ttf') format('truetype'); font-display:swap; }
+@font-face { font-family:'Liberation Serif'; font-weight:400; src:url('/fonts/LiberationSerif-Regular.ttf') format('truetype'); font-display:swap; }
+@font-face { font-family:'Liberation Serif'; font-weight:700; src:url('/fonts/LiberationSerif-Bold.ttf') format('truetype'); font-display:swap; }

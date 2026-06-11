@@ -102,6 +102,7 @@
   font-weight: 700;
   color: #1a1a1a;
   margin: 20px 0 6px;
+  break-after: avoid;
 }
 
 .section::before {
@@ -117,6 +118,7 @@
 /* Entry (experience/education item) */
 .entry {
   margin: 12px 0;
+  break-inside: avoid;
 }
 
 /* Entry header: title left, date right */
@@ -178,4 +180,10 @@
 
 .stack b {
   color: #1a1a1a;
+}
+
+.pageBg { display: none; }
+@media print {
+  .pageBg { display: block; position: fixed; top: 0; left: 0; bottom: 0; width: 31%; background: #EFEAE2; z-index: -1; }
+  .sidebar { background: transparent; }
 }

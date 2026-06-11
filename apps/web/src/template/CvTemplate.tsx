@@ -6,7 +6,8 @@ export function CvTemplate({ data, language, photoUrl }: { data: CvData; languag
   const L = labels[language];
   const p = data.profile;
   return (
-    <div className={styles.wrap}>
+    <div className={styles.wrap} style={{ fontFamily: `"${data.font || 'Noto Serif'}", sans-serif` }}>
+      <div className={styles.pageBg} aria-hidden="true" />
       <aside className={styles.sidebar}>
         {photoUrl && <img className={styles.photo} src={photoUrl} alt="" />}
         <div>

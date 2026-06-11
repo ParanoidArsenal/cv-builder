@@ -27,6 +27,7 @@ export const CvDataSchema = z.object({
   languages: z.array(z.object({ name: z.string(), level: z.string() })).default([]),
   experience: z.array(EntrySchema).default([]),
   education: z.array(EntrySchema).default([]),
+  font: z.string().optional(),
 });
 export type CvData = z.infer<typeof CvDataSchema>;
 
