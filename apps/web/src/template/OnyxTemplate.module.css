@@ -1,0 +1,31 @@
+/* Two-column layout — main LEFT, sidebar RIGHT (charcoal).
+   Section-content rules live in sections.module.css. */
+.wrap {
+  display: flex;
+  align-items: stretch;
+  font-family: var(--body-font);
+  font-size: var(--fs);
+  line-height: var(--lh);
+}
+
+/* Left main content area */
+.main {
+  width: 69%;
+  padding: 40px 36px 30px 40px;
+  order: 1;
+}
+
+/* Right sidebar — dark charcoal background */
+.sidebar {
+  width: 31%;
+  background: #2b2f33;
+  padding: 34px 26px;
+  color: var(--sidebar-fg, #e9edec);
+  order: 2;
+}
+
+.pageBg { display: none; }
+@media print {
+  .pageBg { display: block; position: fixed; top: 0; right: 0; bottom: 0; width: 31%; background: #2b2f33; z-index: -1; }
+  .sidebar { background: transparent; }
+}

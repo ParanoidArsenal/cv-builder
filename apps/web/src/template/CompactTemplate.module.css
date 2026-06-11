@@ -1,0 +1,15 @@
+/* Single-column dense layout.
+   Section-content rules live in sections.module.css. */
+.page {
+  font-family: var(--body-font);
+  font-size: var(--fs);
+  line-height: var(--lh);
+  background: #fff;
+  padding: 26px 34px;
+  color: #2b2b2b;
+}
+
+.page :global(.photo) {
+  width: 70px;
+  height: 70px;
+}

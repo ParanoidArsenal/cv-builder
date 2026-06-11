@@ -3,6 +3,18 @@ import styles from './sections.module.css';
 import { labels, type CvData, type Language, resolveDesign, type SectionKey } from '@cv/types';
 import { Loc, Phone, Mail, Github, Telegram } from './icons';
 
+export function cssVars(design: ReturnType<typeof resolveDesign>, theme: Record<string, string>): React.CSSProperties {
+  return {
+    ['--body-font' as any]: `"${design.bodyFont}", sans-serif`,
+    ['--heading-font' as any]: `"${design.headingFont}", sans-serif`,
+    ['--fs' as any]: `${design.fontSize}pt`,
+    ['--lh' as any]: `${design.lineHeight}`,
+    ['--entry-gap' as any]: `${design.entryGap}px`,
+    ['--section-gap' as any]: `${design.sectionGap}px`,
+    ...Object.fromEntries(Object.entries(theme).map(([k, v]) => [`--${k}`, v])),
+  } as React.CSSProperties;
+}
+
 export type Ctx = {
   data: CvData;
   language: Language;
