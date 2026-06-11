@@ -1,0 +1,7 @@
+.page { font-family: var(--body-font); font-size: var(--fs); line-height: var(--lh); background: #fff; color: #2b2b2b; }
+.banner { padding: 28px 40px; color: #fff; }
+.cols { display: flex; align-items: stretch; position: relative; }
+.main { width: 64%; padding: 24px 28px 28px 40px; }
+.side { width: 36%; padding: 24px 34px; background: #f4f6f6; color: var(--sidebar-fg); }
+.pageBg { display: none; }
+@media print { .pageBg { display: block; position: fixed; right: 0; bottom: 0; top: 0; width: 36%; background: #f4f6f6; z-index: -1; } .side { background: transparent; } }

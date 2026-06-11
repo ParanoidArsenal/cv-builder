@@ -1,0 +1,5 @@
+.page { font-family: var(--body-font); font-size: var(--fs); line-height: var(--lh); background: #fff; color: #2b2b2b; padding: 36px 40px; }
+.head { margin-bottom: 10px; }
+.cols { display: flex; gap: 34px; }
+.col { width: 50%; }
+.col:first-child { border-right: 1px solid #e3e3e3; padding-right: 34px; }
