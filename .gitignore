@@ -5,3 +5,5 @@ apps/server/prisma/data/
 apps/server/uploads/
 *.log
 .DS_Store
+
+.turbo/
