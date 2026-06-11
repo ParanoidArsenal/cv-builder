@@ -29,3 +29,21 @@ describe('resolveLayout', () => {
     expect(r.side).not.toContain('languages');
   });
 });
+
+describe('resolveLayout with custom sections', () => {
+  it('keeps a stored custom key and drops stale custom keys', () => {
+    const d: any = blankCvData();
+    d.customSections = [{ id: 'p1', title: 'Projects', shape: 'entries', entries: [], list: [], text: [] }];
+    d.layout = { main: ['summary', 'custom:p1', 'custom:gone'], side: [], hidden: [] };
+    const r = resolveLayout(d);
+    expect(r.main).toContain('custom:p1');
+    expect(r.main).not.toContain('custom:gone');
+  });
+  it('appends a new custom section (absent from layout) to main', () => {
+    const d: any = blankCvData();
+    d.customSections = [{ id: 'p2', title: 'Awards', shape: 'entries', entries: [], list: [], text: [] }];
+    d.layout = { main: ['summary'], side: [], hidden: [] };
+    const r = resolveLayout(d);
+    expect(r.main).toContain('custom:p2');
+  });
+});

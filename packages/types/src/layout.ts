@@ -20,7 +20,8 @@ export function resolveLayout(data: CvData): Layout {
     side: [...(stored.side ?? DEFAULT_LAYOUT.side)],
     hidden: [...(stored.hidden ?? [])],
   };
-  const valid = new Set<string>(MOVABLE_SECTIONS as readonly string[]);
+  const customKeys = ((data as any).customSections ?? []).map((s: { id: string }) => `custom:${s.id}`);
+  const valid = new Set<string>([...(MOVABLE_SECTIONS as readonly string[]), ...customKeys]);
   const seen = new Set<string>();
   const keep = (arr: string[]) => arr.filter(k => valid.has(k) && !seen.has(k) && (seen.add(k), true));
   base.main = keep(base.main);
@@ -31,6 +32,9 @@ export function resolveLayout(data: CvData): Layout {
       (DEFAULT_LAYOUT.main.includes(k) ? base.main : base.side).push(k);
       seen.add(k);
     }
+  }
+  for (const k of customKeys) {
+    if (!seen.has(k)) { base.main.push(k); seen.add(k); }
   }
   return base;
 }
