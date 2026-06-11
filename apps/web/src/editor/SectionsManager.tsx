@@ -1,10 +1,10 @@
-import { Box, Text, Card, Group, ActionIcon, Avatar, Button, Collapse, Tooltip } from '@mantine/core';
-import { IconGripVertical, IconCamera, IconEye, IconChevronDown, IconChevronRight } from '@tabler/icons-react';
+import { Box, Text, Card, Group, ActionIcon, Avatar, Button, Collapse, Tooltip, Menu } from '@mantine/core';
+import { IconGripVertical, IconCamera, IconEye, IconChevronDown, IconChevronRight, IconPlus, IconTrash } from '@tabler/icons-react';
 import { useState } from 'react';
 import { DndContext, closestCorners, PointerSensor, KeyboardSensor, useSensor, useSensors, useDroppable, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy, sortableKeyboardCoordinates, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { resolveLayout, DEFAULT_LAYOUT, type CvData, type Language, type Layout } from '@cv/types';
+import { resolveLayout, DEFAULT_LAYOUT, PRESETS, isCustomKey, parseCustomId, type CvData, type Language, type Layout } from '@cv/types';
 import { reorder, moveBetween, hide, show } from './layout-helpers';
 import { SectionCard } from './SectionCard';
 
@@ -12,6 +12,14 @@ const LABELS: Record<Language, Record<string, string>> = {
   en: { photo:'Photo', contact:'Contact', summary:'Summary', experience:'Experience', education:'Education', skills:'Skills', languages:'Languages' },
   ru: { photo:'Фото', contact:'Контакты', summary:'О себе', experience:'Опыт работы', education:'Образование', skills:'Навыки', languages:'Языки' },
 };
+
+function labelFor(data: CvData, language: Language, key: string): string {
+  if (isCustomKey(key)) {
+    const cid = parseCustomId(key);
+    return (data.customSections ?? []).find((section) => section.id === cid)?.title ?? key;
+  }
+  return LABELS[language][key] ?? key;
+}
 
 function regionOf(layout: Layout, key: string): 'main' | 'side' | 'hidden' {
   if (layout.main.includes(key)) return 'main';
@@ -32,9 +40,9 @@ function SortablePhotoCard({ photoUrl, onChange }: { photoUrl: string | null; on
   );
 }
 
-function Region({ id, label, items, language, photoUrl, onEdit, onHide, onChangePhoto }: {
-  id: 'main' | 'side'; label: string; items: string[]; language: Language; photoUrl: string | null;
-  onEdit: (k: string) => void; onHide: (k: string) => void; onChangePhoto: () => void;
+function Region({ id, label, items, data, language, photoUrl, onEdit, onHide, onDelete, onChangePhoto }: {
+  id: 'main' | 'side'; label: string; items: string[]; data: CvData; language: Language; photoUrl: string | null;
+  onEdit: (k: string) => void; onHide: (k: string) => void; onDelete: (k: string) => void; onChangePhoto: () => void;
 }) {
   const { setNodeRef } = useDroppable({ id });
   return (
@@ -45,7 +53,7 @@ function Region({ id, label, items, language, photoUrl, onEdit, onHide, onChange
           {items.map((key) =>
             key === 'photo'
               ? <SortablePhotoCard key={key} photoUrl={photoUrl} onChange={onChangePhoto} />
-              : <SectionCard key={key} id={key} label={LABELS[language][key] ?? key} onEdit={() => onEdit(key)} onHide={() => onHide(key)} />
+              : <SectionCard key={key} id={key} label={labelFor(data, language, key)} onEdit={() => onEdit(key)} onHide={() => onHide(key)} onDelete={isCustomKey(key) ? () => onDelete(key) : undefined} />
           )}
         </SortableContext>
       </Box>
@@ -53,9 +61,10 @@ function Region({ id, label, items, language, photoUrl, onEdit, onHide, onChange
   );
 }
 
-export function SectionsManager({ data, language, photoUrl, onLayoutChange, onEditSection, onChangePhoto }: {
+export function SectionsManager({ data, language, photoUrl, onLayoutChange, onEditSection, onChangePhoto, onAddSection, onDeleteSection }: {
   data: CvData; language: Language; photoUrl: string | null;
   onLayoutChange: (l: Layout) => void; onEditSection: (k: string) => void; onChangePhoto: () => void;
+  onAddSection: (preset?: string) => void; onDeleteSection: (k: string) => void;
 }) {
   const layout = resolveLayout(data);
   const [showHidden, setShowHidden] = useState(false);
@@ -79,15 +88,28 @@ export function SectionsManager({ data, language, photoUrl, onLayoutChange, onEd
     else onLayoutChange(moveBetween(layout, activeId, destRegion, destIndex));
   }
 
-  const restore = (key: string) => onLayoutChange(show(layout, key, DEFAULT_LAYOUT.main.includes(key) ? 'main' : 'side'));
+  const restore = (key: string) => onLayoutChange(show(layout, key, isCustomKey(key) || DEFAULT_LAYOUT.main.includes(key) ? 'main' : 'side'));
 
   return (
     <Box p="md">
       <Text fw={800} size="lg" mb="md">CV sections</Text>
       <DndContext sensors={sensors} collisionDetection={closestCorners} onDragEnd={onDragEnd}>
-        <Region id="main" label="Main column" items={layout.main} language={language} photoUrl={photoUrl} onEdit={onEditSection} onHide={(k) => onLayoutChange(hide(layout, k))} onChangePhoto={onChangePhoto} />
-        <Region id="side" label="Sidebar" items={layout.side} language={language} photoUrl={photoUrl} onEdit={onEditSection} onHide={(k) => onLayoutChange(hide(layout, k))} onChangePhoto={onChangePhoto} />
+        <Region id="main" label="Main column" items={layout.main} data={data} language={language} photoUrl={photoUrl} onEdit={onEditSection} onHide={(k) => onLayoutChange(hide(layout, k))} onDelete={onDeleteSection} onChangePhoto={onChangePhoto} />
+        <Region id="side" label="Sidebar" items={layout.side} data={data} language={language} photoUrl={photoUrl} onEdit={onEditSection} onHide={(k) => onLayoutChange(hide(layout, k))} onDelete={onDeleteSection} onChangePhoto={onChangePhoto} />
       </DndContext>
+
+      <Menu position="bottom-start">
+        <Menu.Target>
+          <Button size="sm" variant="light" leftSection={<IconPlus size={16} />} mt="xs">Add section</Button>
+        </Menu.Target>
+        <Menu.Dropdown>
+          {Object.entries(PRESETS).map(([key, meta]) => (
+            <Menu.Item key={key} onClick={() => onAddSection(key)}>{meta.defaultTitle}</Menu.Item>
+          ))}
+          <Menu.Divider />
+          <Menu.Item onClick={() => onAddSection(undefined)}>Blank custom section…</Menu.Item>
+        </Menu.Dropdown>
+      </Menu>
 
       {layout.hidden.length > 0 && (
         <Box mt="sm">
@@ -98,8 +120,13 @@ export function SectionsManager({ data, language, photoUrl, onLayoutChange, onEd
             {layout.hidden.map((key) => (
               <Card key={key} withBorder padding="xs" radius="md" mb="xs">
                 <Group justify="space-between" wrap="nowrap">
-                  <Text size="sm" c="dimmed">{LABELS[language][key] ?? key}</Text>
-                  <Tooltip label="Show"><ActionIcon variant="light" onClick={() => restore(key)} aria-label="Show section"><IconEye size={16} /></ActionIcon></Tooltip>
+                  <Text size="sm" c="dimmed">{labelFor(data, language, key)}</Text>
+                  <Group gap={4} wrap="nowrap">
+                    <Tooltip label="Show"><ActionIcon variant="light" onClick={() => restore(key)} aria-label="Show section"><IconEye size={16} /></ActionIcon></Tooltip>
+                    {isCustomKey(key) && (
+                      <Tooltip label="Delete"><ActionIcon variant="light" color="red" onClick={() => onDeleteSection(key)} aria-label="Delete section"><IconTrash size={16} /></ActionIcon></Tooltip>
+                    )}
+                  </Group>
                 </Group>
               </Card>
             ))}

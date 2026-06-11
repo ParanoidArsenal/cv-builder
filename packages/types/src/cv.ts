@@ -14,6 +14,17 @@ export const EntrySchema = z.object({
 });
 export type Entry = z.infer<typeof EntrySchema>;
 
+export const CustomSectionSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  shape: z.enum(['entries', 'list', 'text']),
+  preset: z.string().optional(),
+  entries: z.array(EntrySchema).default([]),
+  list: z.array(z.string()).default([]),
+  text: z.array(z.string()).default([]),
+});
+export type CustomSection = z.infer<typeof CustomSectionSchema>;
+
 export const CvDataSchema = z.object({
   profile: z.object({
     name: z.string(),
@@ -29,6 +40,7 @@ export const CvDataSchema = z.object({
   languages: z.array(z.object({ name: z.string(), level: z.string() })).default([]),
   experience: z.array(EntrySchema).default([]),
   education: z.array(EntrySchema).default([]),
+  customSections: z.array(CustomSectionSchema).default([]),
   font: z.string().optional(),
   design: DesignSchema.optional(),
   layout: LayoutSchema.optional(),

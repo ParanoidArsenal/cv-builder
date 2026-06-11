@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Tabs, TextInput, Select, Button, Modal } from '@mantine/core';
-import type { CvData, Language, Layout } from '@cv/types';
+import { createCustomSection, customKey, parseCustomId, addCustomSection, removeCustomSection, type CvData, type Language, type Layout } from '@cv/types';
 import { api } from '../api';
 import { CvRenderer } from '../template/CvRenderer';
 import { SectionsManager } from '../editor/SectionsManager';
@@ -10,6 +10,7 @@ import { SectionDrawer } from '../editor/SectionDrawer';
 import { DesignPanel } from '../editor/DesignPanel';
 import { TemplatePanel } from '../editor/TemplatePanel';
 import { PhotoField } from '../editor/PhotoField';
+import { ImportExport } from '../editor/ImportExport';
 import '../editor/editor.css';
 
 export function EditPage() {
@@ -45,6 +46,19 @@ export function EditPage() {
 
   const patch = (p: Partial<CvData>) => setData((d) => ({ ...d!, ...p }));
 
+  const addSection = (preset?: string) => {
+    const sectionId = crypto.randomUUID();
+    const section = createCustomSection({ preset, id: sectionId });
+    setData((d) => ({ ...d!, ...addCustomSection(d!, section) }));
+    setDrawerKey(customKey(sectionId));
+  };
+
+  const deleteSection = (key: string) => {
+    if (!parseCustomId(key)) return;
+    setData((d) => ({ ...d!, ...removeCustomSection(d!, key) }));
+    setDrawerKey((current) => (current === key ? null : current));
+  };
+
   return (
     <div className="editor">
       <div className="topbar">
@@ -52,6 +66,7 @@ export function EditPage() {
         <TextInput className="title-input" value={title} onChange={(e) => setTitle(e.currentTarget.value)} size="sm" />
         <Select size="sm" w={90} allowDeselect={false} data={[{ value: 'en', label: 'EN' }, { value: 'ru', label: 'RU' }]} value={language} onChange={(v) => v && setLanguage(v as Language)} />
         <span className="save">{saved ? 'Saved ✓' : 'Saving…'}</span>
+        <ImportExport data={data} title={title} />
         <Button size="sm" variant="white" color="dark" onClick={() => window.open(api.pdfUrl(id!), '_blank')}>Export PDF</Button>
       </div>
       <div className="cols">
@@ -70,6 +85,8 @@ export function EditPage() {
                 onLayoutChange={(l: Layout) => patch({ layout: l })}
                 onEditSection={(k) => setDrawerKey(k)}
                 onChangePhoto={() => setPhotoOpen(true)}
+                onAddSection={addSection}
+                onDeleteSection={deleteSection}
               />
             </Tabs.Panel>
             <Tabs.Panel value="template">

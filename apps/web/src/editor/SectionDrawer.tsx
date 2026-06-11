@@ -1,8 +1,9 @@
 import { Drawer, Stack, TextInput } from '@mantine/core';
-import type { CvData } from '@cv/types';
+import { parseCustomId, type CvData, type CustomSection } from '@cv/types';
 import { StringList } from './StringList';
 import { Entries } from './Entries';
 import { Languages } from './Languages';
+import { CustomSectionEditor } from './CustomSectionEditor';
 import './editor.css';
 
 const TITLES: Record<string, string> = {
@@ -19,8 +20,13 @@ export function SectionDrawer({ sectionKey, data, onChange, onClose }: {
   const open = !!sectionKey && sectionKey !== 'photo';
   const p = data.profile;
   const setP = (k: keyof CvData['profile'], v: string) => onChange({ profile: { ...p, [k]: v } });
+  const customId = sectionKey ? parseCustomId(sectionKey) : null;
+  const customSection = customId ? (data.customSections ?? []).find((s) => s.id === customId) ?? null : null;
+  const setCustom = (patch: Partial<CustomSection>) =>
+    onChange({ customSections: (data.customSections ?? []).map((s) => (s.id === customId ? { ...s, ...patch } : s)) });
+  const headerTitle = customSection ? customSection.title : sectionKey ? (TITLES[sectionKey] ?? sectionKey) : '';
   return (
-    <Drawer opened={open} onClose={onClose} position="left" size="lg" title={sectionKey ? (TITLES[sectionKey] ?? sectionKey) : ''} padding="md">
+    <Drawer opened={open} onClose={onClose} position="left" size="lg" title={headerTitle} padding="md">
       {sectionKey === 'contact' && (
         <Stack gap="sm">
           <TextInput label="Name" value={p.name} onChange={(e) => setP('name', e.currentTarget.value)} />
@@ -37,6 +43,7 @@ export function SectionDrawer({ sectionKey, data, onChange, onClose }: {
       {sectionKey === 'languages' && <Languages items={data.languages} onChange={(l) => onChange({ languages: l })} />}
       {sectionKey === 'experience' && <Entries label="Experience" items={data.experience} onChange={(x) => onChange({ experience: x })} />}
       {sectionKey === 'education' && <Entries label="Education" items={data.education} onChange={(x) => onChange({ education: x })} />}
+      {customSection && <CustomSectionEditor section={customSection} onChange={setCustom} />}
     </Drawer>
   );
 }

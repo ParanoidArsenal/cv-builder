@@ -1,6 +1,9 @@
 {
-  "name": "@cv/types", "version": "0.0.0", "type": "module",
-  "main": "dist/cjs/index.js", "types": "src/index.ts",
+  "name": "@cv/types",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "dist/cjs/index.js",
+  "types": "src/index.ts",
   "exports": {
     ".": {
       "require": "./dist/cjs/index.js",
@@ -8,7 +11,15 @@
       "default": "./dist/index.js"
     }
   },
-  "scripts": { "build": "tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}')\"", "test": "vitest run" },
-  "dependencies": { "zod": "^3.23.0" },
-  "devDependencies": { "vitest": "^2.0.0" }
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}')\"",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "yaml": "^2.9.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "vitest": "^2.0.0"
+  }
 }
