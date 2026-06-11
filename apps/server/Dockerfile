@@ -14,7 +14,9 @@ ENV PUPPETEER_SKIP_DOWNLOAD=true \
 
 WORKDIR /app
 COPY . .
-RUN npm install \
+# --include=dev: NODE_ENV=production above would otherwise skip devDependencies
+# (@nestjs/cli, prisma, tsc), which are needed to build.
+RUN npm install --include=dev \
   && npm -w @cv/types run build \
   && (cd apps/server && npx prisma generate) \
   && npm -w @cv/server run build
