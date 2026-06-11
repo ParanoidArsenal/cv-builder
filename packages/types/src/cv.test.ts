@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { CvDataSchema, blankCvData } from './cv';
+import { CvDataSchema, blankCvData, CustomSectionSchema } from './cv';
 
 describe('CvDataSchema', () => {
   it('accepts a blank CV', () => {
@@ -13,5 +13,21 @@ describe('CvDataSchema', () => {
     const d = blankCvData();
     d.experience.push({ title:'Dev', organization:'X', location:'SPb', startDate:'2021', endDate:'Present', bullets:['a'] });
     expect(CvDataSchema.safeParse(d).success).toBe(true);
+  });
+});
+
+describe('CustomSectionSchema', () => {
+  it('fills empty shape arrays by default', () => {
+    const s = CustomSectionSchema.parse({ id: 'a', title: 'Projects', shape: 'entries' });
+    expect(s).toEqual({ id: 'a', title: 'Projects', shape: 'entries', entries: [], list: [], text: [] });
+  });
+  it('rejects an unknown shape', () => {
+    expect(() => CustomSectionSchema.parse({ id: 'a', title: 'X', shape: 'grid' })).toThrow();
+  });
+});
+
+describe('CvDataSchema customSections', () => {
+  it('defaults customSections to []', () => {
+    expect(blankCvData().customSections).toEqual([]);
   });
 });
