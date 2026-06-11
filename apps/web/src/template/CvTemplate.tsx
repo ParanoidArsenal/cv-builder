@@ -26,9 +26,9 @@ export function CvTemplate({ data, language, photoUrl }: { data: CvData; languag
           <div>
             {p.location && <div className={styles.crow}><Loc/><span>{p.location}</span></div>}
             {p.phone && <div className={styles.crow}><Phone/><span>{p.phone}</span></div>}
-            {p.email && <div className={styles.crow}><Mail/><a href={`mailto:${p.email}`}>{p.email}</a></div>}
+            {p.email && <div className={styles.crow}><Mail/><a href={`mailto:${p.email}`}>{p.email.replace(/([@.])/g, '$1​')}</a></div>}
             {p.github && <div className={styles.crow}><Github/><a href={`https://github.com/${p.github}`}>GitHub {p.github}</a></div>}
-            {p.telegram && <div className={styles.crow}><Telegram/><a href={`https://t.me/${p.telegram.replace('@','')}`}>{p.telegram}</a></div>}
+            {p.telegram && <div className={styles.crow}><Telegram/><a href={`https://t.me/${p.telegram.replace('@','')}`}>{p.telegram.replace(/([@_])/g, '$1​')}</a></div>}
           </div>
         );
       case 'summary':
