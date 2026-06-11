@@ -2,6 +2,9 @@
 .wrap {
   display: flex;
   align-items: stretch;
+  font-family: var(--body-font);
+  font-size: var(--fs);
+  line-height: var(--lh);
 }
 
 /* Left sidebar — cream background */
@@ -48,6 +51,7 @@
 
 /* Sidebar section heading */
 .sbh {
+  font-family: var(--heading-font);
   font-size: 13pt;
   font-weight: 700;
   color: #1a1a1a;
@@ -73,6 +77,7 @@
 
 /* Name — large, bold, black */
 .name {
+  font-family: var(--heading-font);
   font-size: 25pt;
   font-weight: 800;
   color: #000;
@@ -81,6 +86,7 @@
 
 /* Headline — tan accent */
 .headline {
+  font-family: var(--heading-font);
   color: #BFAC8C;
   font-size: 13pt;
   font-weight: 600;
@@ -98,10 +104,11 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  font-family: var(--heading-font);
   font-size: 14pt;
   font-weight: 700;
   color: #1a1a1a;
-  margin: 20px 0 6px;
+  margin: var(--section-gap) 0 6px;
   break-after: avoid;
 }
 
@@ -117,7 +124,7 @@
 
 /* Entry (experience/education item) */
 .entry {
-  margin: 20px 0 0;
+  margin: var(--entry-gap) 0 0;
 }
 
 /* Entry header: title left, date right.
