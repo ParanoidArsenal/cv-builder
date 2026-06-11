@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Tabs, TextInput, Select, Button, Modal } from '@mantine/core';
-import type { CvData, Language, Layout } from '@cv/types';
+import { resolveLayout, createCustomSection, customKey, parseCustomId, type CvData, type Language, type Layout } from '@cv/types';
 import { api } from '../api';
 import { CvRenderer } from '../template/CvRenderer';
 import { SectionsManager } from '../editor/SectionsManager';
@@ -45,6 +45,38 @@ export function EditPage() {
 
   const patch = (p: Partial<CvData>) => setData((d) => ({ ...d!, ...p }));
 
+  const addSection = (preset?: string) => {
+    const sectionId = crypto.randomUUID();
+    const section = createCustomSection({ preset, id: sectionId });
+    setData((d) => {
+      const layout = resolveLayout(d!);
+      return {
+        ...d!,
+        customSections: [...(d!.customSections ?? []), section],
+        layout: { ...layout, main: [...layout.main, customKey(sectionId)] },
+      };
+    });
+    setDrawerKey(customKey(sectionId));
+  };
+
+  const deleteSection = (key: string) => {
+    const cid = parseCustomId(key);
+    if (!cid) return;
+    setData((d) => {
+      const layout = resolveLayout(d!);
+      return {
+        ...d!,
+        customSections: (d!.customSections ?? []).filter((s) => s.id !== cid),
+        layout: {
+          main: layout.main.filter((k) => k !== key),
+          side: layout.side.filter((k) => k !== key),
+          hidden: layout.hidden.filter((k) => k !== key),
+        },
+      };
+    });
+    setDrawerKey((current) => (current === key ? null : current));
+  };
+
   return (
     <div className="editor">
       <div className="topbar">
@@ -70,6 +102,8 @@ export function EditPage() {
                 onLayoutChange={(l: Layout) => patch({ layout: l })}
                 onEditSection={(k) => setDrawerKey(k)}
                 onChangePhoto={() => setPhotoOpen(true)}
+                onAddSection={addSection}
+                onDeleteSection={deleteSection}
               />
             </Tabs.Panel>
             <Tabs.Panel value="template">
